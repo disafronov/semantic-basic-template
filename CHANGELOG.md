@@ -1,3 +1,9 @@
+## [4.0.5](https://github.com/disafronov/semantic-basic-template/compare/v4.0.4...v4.0.5) (2026-12-07)
+
+### Performance Improvements
+
+* skip redundant release jobs ([356ed84](https://github.com/disafronov/semantic-basic-template/commit/356ed8449fd65aff6678ca8644054406ba694dd0))
+
 ## [4.0.4](https://github.com/disafronov/semantic-basic-template/compare/v4.0.3...v4.0.4) (2026-11-23)
 
 ### Bug Fixes
