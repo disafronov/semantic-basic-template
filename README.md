@@ -6,11 +6,15 @@ drive automatic propagation to consumers.
 The shared `.github/workflows/semantic.yml` validates pull requests targeting
 `main` and optional `rc`, and runs semantic-release on pushes to those branches.
 
-For consumers that need a release-created push or tag to trigger downstream
-GitHub Actions workflows, configure `SEMANTIC_RELEASE_TOKEN` with a suitable
-personal access token and permissions. The workflow falls back to
-`GITHUB_TOKEN`, but events caused by that token generally do not trigger
-other workflows. Do not require a PAT where downstream workflow triggering
-is unnecessary.
+Maintenance releases run weekly on Mondays at 03:23 UTC and can also be
+triggered manually on `main` using `workflow_dispatch`.
+They publish accumulated production dependency updates using `--maintenance`.
+If no release-worthy changes exist, the run completes without publishing.
+Maintenance and regular releases share the same concurrency group.
+
+Configure `SEMANTIC_RELEASE_TOKEN` with a suitable personal access token
+and permissions. The token is required for release jobs and allows
+release-created pushes and tags to trigger downstream GitHub Actions
+workflows.
 
 The former `release` branch and its automatic synchronization to `main` are no longer supported.
