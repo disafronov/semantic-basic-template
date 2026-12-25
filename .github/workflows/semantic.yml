@@ -60,6 +60,7 @@ jobs:
           name: semantic-validation-diff-${{ github.event.pull_request.number }}
           path: validation-artifacts/release.diff
           if-no-files-found: ignore
+          retention-days: 7
 
 
   release:
