@@ -3,6 +3,7 @@ name: Semantic
 
 "on":
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - main
       - rc
@@ -27,8 +28,8 @@ jobs:
     concurrency:
       group: semantic-validate-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    # Runs when: pull_request targeting main or rc
-    if: github.event_name == 'pull_request'
+    # Runs when: non-draft pull_request targeting main or rc
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
     permissions:
       contents: read
     steps:
